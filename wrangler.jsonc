@@ -1,0 +1,28 @@
+{
+  "name": "nosso-bairro",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BAIRRO",
+        "class_name": "BairroStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "BairroStore"
+      ]
+    }
+  ]
+}
