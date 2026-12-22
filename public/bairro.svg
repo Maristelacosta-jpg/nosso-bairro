@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" role="img" aria-label="Rua com comércio de bairro">
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#43816b" opacity=".22"/></pattern>
+  <pattern id="brick" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h24M0 7h24M12 0v7M0 7v7m24-7v7" fill="none" stroke="#a84e37" stroke-width="1" opacity=".28"/></pattern>
+  <clipPath id="sky"><rect x="0" y="0" width="600" height="410" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#sky)">
+  <circle cx="378" cy="170" r="160" fill="#eaf3dd"/>
+  <circle cx="378" cy="170" r="151" fill="url(#dots)"/>
+  <circle cx="466" cy="68" r="27" fill="#f6c76d"/>
+  <g fill="#f5f5e5"><path d="M81 89c-4-12 9-21 20-15 8-18 35-17 41 3 16-3 24 7 22 15H81z"/><path d="M464 117c-2-9 8-17 18-12 7-13 24-12 30 0 13-1 20 5 19 13z"/></g>
+  <g stroke="#58876f" stroke-width="3" stroke-linecap="round" fill="none"><path d="m207 58 7 5 7-5m10 8 5 4 5-4"/></g>
+  <path d="M0 339h600v71H0z" fill="#bfd5bb"/>
+  <path d="M0 353h600v12H0z" fill="#90ae97"/>
+  <path d="M0 370h600" stroke="#72967e" stroke-width="3"/>
+  <path d="M45 343V174l62-43 60 43v169z" fill="#e5a15d" stroke="#544b35" stroke-width="3"/>
+  <path d="M45 174l62-43 60 43z" fill="#bc6243" stroke="#544b35" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M54 184h104v155H54z" fill="#f1ba73"/>
+  <path d="M65 191h24v33H65zM122 191h24v33h-24z" fill="#f4e3b5" stroke="#66543d" stroke-width="3"/>
+  <path d="M77 191v33m-12-16h24m45-17v33m-12-16h24" stroke="#66543d" stroke-width="2"/>
+  <path d="M66 265h81v70H66z" fill="#436959" stroke="#544b35" stroke-width="3"/>
+  <path d="M74 273h29v44H74zM110 273h29v44h-29z" fill="#bcd8c5"/>
+  <path d="M59 242h93l9 21H50z" fill="#f5e3b5" stroke="#544b35" stroke-width="2"/>
+  <path d="m62 242-7 20h14l5-20m14 0-3 20h14l1-20m15 0 4 20h14l-6-20m14 0 8 20h10l-9-20" fill="#c66c46"/>
+  <path d="M168 343V143l104-31 104 31v200z" fill="#df7858" stroke="#544b35" stroke-width="3"/>
+  <path d="M168 143l104-31 104 31-104-18z" fill="#a94e38" stroke="#544b35" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M174 153h196v182H174z" fill="url(#brick)"/>
+  <path d="M199 151h29v36h-29zM257 151h29v36h-29zM315 151h29v36h-29z" fill="#f6e0ac" stroke="#594d39" stroke-width="3"/>
+  <path d="M213 151v36m-14-18h29m43-18v36m-14-18h29m43-18v36m-14-18h29" stroke="#8d6f48" stroke-width="2"/>
+  <rect x="187" y="197" width="170" height="28" rx="5" fill="#f8e5b2" stroke="#594d39" stroke-width="3"/>
+  <text x="272" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="2" fill="#654b32">MERCADO</text>
+  <path d="M184 245h176v91H184z" fill="#426c58" stroke="#594d39" stroke-width="3"/>
+  <path d="M194 257h62v57h-62zM286 257h62v57h-62z" fill="#b4d6c1" stroke="#594d39" stroke-width="3"/>
+  <path d="M262 256h19v79h-19z" fill="#a7ccb4" stroke="#594d39" stroke-width="3"/>
+  <path d="M274 291v11" stroke="#594d39" stroke-width="3" stroke-linecap="round"/>
+  <path d="M182 225h180l10 26H171z" fill="#f7e8ba" stroke="#594d39" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m190 226-8 24h19l6-24m15 0-4 24h19l3-24m15 0-1 24h19l-1-24m15 0 3 24h19l-5-24m16 0 7 24h19l-9-24m14 0 9 24h17l-10-24" fill="#528c69"/>
+  <path d="M199 300h50v16h-50zM293 300h50v16h-50z" fill="#c28e58"/>
+  <g fill="#efb64e"><circle cx="206" cy="297" r="5"/><circle cx="218" cy="295" r="6"/><circle cx="230" cy="296" r="5"/><circle cx="302" cy="297" r="5"/><circle cx="315" cy="295" r="6"/><circle cx="330" cy="296" r="5"/></g>
+  <path d="M380 343V191l69-42 72 42v152z" fill="#e8b06f" stroke="#544b35" stroke-width="3"/>
+  <path d="m375 192 74-48 76 48-7 7-69-42-69 42z" fill="#58876a" stroke="#544b35" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="393" y="205" width="115" height="27" rx="4" fill="#f9e7b3" stroke="#594d39" stroke-width="3"/>
+  <text x="450" y="224" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="1.4" fill="#654b32">PADARIA</text>
+  <path d="M392 244h116v92H392z" fill="#86694d" stroke="#544b35" stroke-width="3"/>
+  <path d="M398 251h45v64h-45zM451 251h49v84h-49z" fill="#c5dcc2" stroke="#594d39" stroke-width="3"/>
+  <path d="M462 289v10" stroke="#594d39" stroke-width="3" stroke-linecap="round"/>
+  <path d="M393 241h115l6 15H387z" fill="#f5e3b5" stroke="#594d39" stroke-width="2"/>
+  <path d="m401 242-5 13h13l4-13m13 0-3 13h13l2-13m13 0v13h13l-2-13m14 0 3 13h13l-5-13m14 0 6 13h12l-6-13" fill="#c86e4b"/>
+  <g stroke="#594d39" stroke-width="3"><path d="M24 337v-64m-8 35 8 10 9-15" fill="none"/><path d="M24 248c-24-2-33 26-18 42 7 15 33 14 42-4 13-23-2-41-24-38z" fill="#65976b"/><path d="M557 340v-73m-9 31 9 12 10-16" fill="none"/><path d="M558 237c-24-1-39 23-28 43 5 19 35 26 49 7 18-21 5-49-21-50z" fill="#67986d"/></g>
+  <g stroke="#526a55" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M65 386h35m83-6h21m111 11h42m120-11h28m37 14h29"/></g>
+  <g transform="translate(147 321)" stroke="#544b35" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="7" r="7" fill="#b87b53"/><path d="M4 15h12l4 20H0z" fill="#f3bd57"/><path d="m5 35-3 13m12-13 5 13" fill="none"/></g>
+  <g transform="translate(532 325)" stroke="#544b35" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="6" r="6" fill="#d49c72"/><path d="M3 13h12l4 18H0z" fill="#c46b50"/><path d="m5 31-3 12m11-12 5 12" fill="none"/></g>
+</g></svg>

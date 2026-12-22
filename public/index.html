@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#145b4d">
+  <title>Nosso Bairro | Ofertas locais</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <button class="brand" id="home-brand" aria-label="Nosso Bairro, início">
+        <span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 20 6l15 13v15H24V23h-8v11H5z" fill="currentColor"/><path d="m11 19 9-8 9 8" fill="none" stroke="#145b4d" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+        <span>Nosso <strong>Bairro</strong></span>
+      </button>
+      <nav class="nav" aria-label="Navegação principal">
+        <button id="install-nav" class="secondary" hidden>Instalar app</button>
+        <button id="favorites-nav" class="nav-button"><span class="nav-icon" data-icon="heart"></span><span>Salvas</span><b id="favorite-count" hidden>0</b></button>
+        <button id="manage-nav" class="manage-button"><span class="nav-icon" data-icon="settings"></span><span>Área de gestão</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div id="offline-banner" class="offline-banner" role="status" hidden>Sem conexão. Exibindo a última vitrine salva, que pode estar desatualizada.</div>
+    <section id="public-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> GUIA DE OFERTAS LOCAIS</div>
+          <h1>Seu bairro,<br><em>boas ofertas.</em></h1>
+          <p>Descubra promoções nos comércios perto de você e valorize quem faz parte do bairro.</p>
+          <label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar oferta, loja ou bairro" autocomplete="off" aria-label="Buscar oferta, loja ou bairro"></label>
+        </div>
+        <div class="hero-art"><img src="/bairro.svg" alt="Ilustração de uma rua com pequenos comércios de bairro"></div>
+      </section>
+      <section class="offers-section" aria-labelledby="offers-title">
+        <div class="section-heading">
+          <div><div class="kicker">COMÉRCIO LOCAL</div><h2 id="offers-title">Ofertas do bairro</h2></div>
+          <label class="sort-label">Ordenar
+            <select id="sort"><option value="recent">Mais recentes</option><option value="ending">Terminam primeiro</option><option value="price">Menor preço</option></select>
+          </label>
+        </div>
+        <div id="categories" class="categories" aria-label="Filtrar por categoria"></div>
+        <div class="results-line"><span id="results-count" aria-live="polite"></span><span id="demo-label" class="demo-label" hidden>Exemplos fictícios</span></div>
+        <div id="offers-grid" class="offers-grid"></div>
+        <div id="empty" class="empty" hidden><strong>Nenhuma oferta encontrada</strong><p>Tente outra busca ou categoria.</p><button id="clear-filters" class="secondary">Limpar filtros</button></div>
+      </section>
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="section-heading"><div><div class="kicker">COMÉRCIO DE PROXIMIDADE</div><h2 id="directory-title">Estabelecimentos</h2></div></div>
+        <div id="store-grid" class="store-grid"></div>
+      </section>
+    </section>
+    <section id="admin-view" hidden>
+      <div class="admin-heading">
+        <div><div class="kicker">ÁREA DE GESTÃO</div><h1>Gestão de ofertas</h1><p>Cadastre e acompanhe as promoções dos estabelecimentos.</p></div>
+        <div class="actions"><button id="admin-public" class="secondary">Ver vitrine</button><button id="logout" class="secondary">Sair</button></div>
+      </div>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="section-heading"><h2>Estabelecimentos e ofertas</h2><button id="new-offer" class="primary">+ Nova oferta</button></div>
+      <div id="admin-list" class="admin-list"></div>
+      <p class="admin-note">As ofertas publicadas aparecem na vitrine durante a validade informada.</p>
+      <div class="section-heading directory"><h2>Estabelecimentos</h2><button id="new-store" class="primary">+ Novo estabelecimento</button></div>
+      <div id="admin-stores" class="admin-list"></div>
+    </section>
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+  </main>
+  <footer><div class="footer-inner"><strong>Nosso Bairro</strong><span>Comércio local, perto de você.</span></div></footer>
+  <dialog id="login-dialog" class="dialog">
+    <form id="login-form">
+      <div class="dialog-head"><h2>Área de gestão</h2><button type="button" class="close" data-close="login-dialog" aria-label="Fechar">×</button></div>
+      <p>Entre para cadastrar e editar as ofertas.</p>
+      <label>Senha de gestão<input id="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button class="primary full" type="submit">Entrar</button>
+    </form>
+  </dialog>
+  <dialog id="offer-dialog" class="dialog detail-dialog">
+    <button class="close detail-close" data-close="offer-dialog" aria-label="Fechar">×</button>
+    <div id="offer-detail"></div>
+  </dialog>
+  <dialog id="edit-dialog" class="dialog edit-dialog">
+    <form id="edit-form">
+      <div class="dialog-head"><h2 id="edit-title">Nova oferta</h2><button type="button" class="close" data-close="edit-dialog" aria-label="Fechar">×</button></div>
+      <div class="form-grid">
+        <label class="span">Nome da promoção<input name="title" maxlength="90" required placeholder="Ex. Café da manhã especial"></label>
+        <label>Estabelecimento<input name="store" maxlength="80" required placeholder="Nome da loja"></label>
+        <label>Categoria<select name="category" required></select></label>
+        <label>Bairro (opcional)<input name="neighborhood" maxlength="80" placeholder="Nome do bairro"></label>
+        <label>Endereço<input name="address" maxlength="160" placeholder="Rua e número"></label>
+        <label>Preço promocional (R$)<input name="price" type="number" min="0.01" max="1000000" step="0.01" required></label>
+        <label>Preço anterior (R$)<input name="oldPrice" type="number" min="0.01" max="1000000" step="0.01"></label>
+        <label>Início<input name="start" type="date" required></label>
+        <label>Validade até<input name="end" type="date" required></label>
+        <label class="span">WhatsApp da loja (opcional)<input name="phone" type="tel" placeholder="(41) 99999-9999" maxlength="25"></label>
+        <label class="span">Descrição<textarea name="description" maxlength="600" rows="3" placeholder="Condições e detalhes da promoção"></textarea></label>
+        <label class="span">Foto da oferta (opcional)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div id="photo-preview" class="span photo-preview" hidden><img id="preview-image" alt="Prévia da foto"><button id="remove-photo" type="button" class="secondary">Remover foto</button></div>
+        <label class="check span"><input name="published" type="checkbox" checked> Publicar na vitrine</label>
+      </div>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <div class="actions end"><button type="button" class="secondary" data-close="edit-dialog">Cancelar</button><button type="submit" class="primary">Salvar oferta</button></div>
+    </form>
+  </dialog>
+  <dialog id="store-dialog" class="dialog edit-dialog">
+    <form id="store-form">
+      <div class="dialog-head"><h2 id="store-title">Novo estabelecimento</h2><button type="button" class="close" data-close="store-dialog" aria-label="Fechar">×</button></div>
+      <div class="form-grid">
+        <label class="span">Nome do estabelecimento<input name="name" maxlength="80" required></label>
+        <label>Categoria<select name="category" required></select></label>
+        <label>Bairro (opcional)<input name="neighborhood" maxlength="80"></label>
+        <label class="span">Endereço<input name="address" maxlength="160" required></label>
+        <label class="span">WhatsApp (opcional)<input name="phone" type="tel" maxlength="25"></label>
+      </div>
+      <p id="store-error" class="form-error" role="alert" hidden></p>
+      <div class="actions end"><button type="button" class="secondary" data-close="store-dialog">Cancelar</button><button type="submit" class="primary">Salvar estabelecimento</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
