@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='nosso-bairro-v4';
+const CACHE='nosso-bairro-v5';
 const ASSETS=['/','/style.css','/app.js','/bairro.svg','/icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(CACHE);await cache.addAll(ASSETS);

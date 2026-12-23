@@ -75,6 +75,16 @@
     <p>Depois, abra o ícone Nosso Bairro na tela inicial.</p>
     <button type="button" class="primary full" data-close="install-dialog">Entendi</button>
   </dialog>
+  <dialog id="setup-dialog" class="dialog">
+    <form id="setup-form">
+      <div class="dialog-head"><h2>Criar senha de gestão</h2><button type="button" class="close" data-close="setup-dialog" aria-label="Fechar">×</button></div>
+      <p>Escolha uma senha com pelo menos 12 caracteres.</p>
+      <label>Nova senha<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+      <label>Repita a senha<input name="confirm" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+      <p id="setup-error" class="form-error" role="alert" hidden></p>
+      <button class="primary full" type="submit">Criar senha e entrar</button>
+    </form>
+  </dialog>
   <dialog id="login-dialog" class="dialog">
     <form id="login-form">
       <div class="dialog-head"><h2>Área de gestão</h2><button type="button" class="close" data-close="login-dialog" aria-label="Fechar">×</button></div>

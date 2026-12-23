@@ -284,3 +284,24 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
 }
 
 
+
+let setupToken=new URLSearchParams(location.hash.slice(1)).get('configurar');
+if(setupToken){
+  history.replaceState(null,'',location.pathname+location.search);
+  $('setup-dialog').showModal();
+}
+$('setup-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('[type=submit]'),error=$('setup-error');
+  error.hidden=true;
+  if(form.elements.password.value!==form.elements.confirm.value){error.textContent='As senhas precisam ser iguais.';error.hidden=false;return;}
+  button.disabled=true;
+  try{
+    const password=form.elements.password.value;
+    await api('/api/setup','POST',{token:setupToken,password});
+    setupToken=null;form.reset();$('setup-dialog').close();
+    const s=await api('/api/login','POST',{password});authenticated=true;csrf=s.csrf;
+    await loadAdmin();toast('Senha criada. Gestão aberta.');
+  }catch(err){error.textContent=err.message;error.hidden=false;}
+  finally{button.disabled=false;}
+});

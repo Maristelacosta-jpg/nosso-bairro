@@ -24,8 +24,5 @@
         "BairroStore"
       ]
     }
-  ],
-  "build": {
-    "command": "node cloudflare/sync-admin-secret.mjs"
-  }
+  ]
 }
