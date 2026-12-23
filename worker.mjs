@@ -1,3 +1,4 @@
+import buildStatus from "./cloudflare/build-status.json" with { type: "json" };
 import initialOffers from "./seed/offers.json" with { type: "json" };
 import initialStores from "./seed/stores.json" with { type: "json" };
 import { cleanOffer, cleanStore, CATEGORIES } from "./cloudflare/validation.mjs";
@@ -31,6 +32,7 @@ async function body(req) {
 export default {
   async fetch(request,env) {
     const url=new URL(request.url);
+    if(url.pathname==="/api/setup-status")return json(200,{configured:typeof env.ADMIN_PASSWORD==="string"&&env.ADMIN_PASSWORD.length>=12,build:buildStatus.state});
     if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(request);
     if(!env.BAIRRO)return json(503,{error:"Armazenamento indisponível."});
     return env.BAIRRO.get(env.BAIRRO.idFromName("nosso-bairro")).fetch(request);
