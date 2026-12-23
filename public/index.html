@@ -8,6 +8,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
   <header class="header">
@@ -17,7 +18,7 @@
         <span>Nosso <strong>Bairro</strong></span>
       </button>
       <nav class="nav" aria-label="Navegação principal">
-        <button id="install-nav" class="secondary" hidden>Instalar app</button>
+        <button id="install-nav" class="secondary install-button" aria-label="Instalar app" title="Instalar app"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon-svg"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span>Instalar app</span></button>
         <button id="favorites-nav" class="nav-button"><span class="nav-icon" data-icon="heart"></span><span>Salvas</span><b id="favorite-count" hidden>0</b></button>
         <button id="manage-nav" class="manage-button"><span class="nav-icon" data-icon="settings"></span><span>Área de gestão</span></button>
       </nav>
@@ -67,6 +68,13 @@
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
   </main>
   <footer><div class="footer-inner"><strong>Nosso Bairro</strong><span>Comércio local, perto de você.</span></div></footer>
+  <dialog id="install-dialog" class="dialog">
+    <div class="dialog-head"><h2>Instalar Nosso Bairro</h2><button type="button" class="close" data-close="install-dialog" aria-label="Fechar">×</button></div>
+    <p><strong>Android</strong><br>Abra no Chrome, toque no menu ⋮ e escolha Instalar aplicativo ou Adicionar à tela inicial.</p>
+    <p><strong>iPhone ou iPad</strong><br>Abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.</p>
+    <p>Depois, abra o ícone Nosso Bairro na tela inicial.</p>
+    <button type="button" class="primary full" data-close="install-dialog">Entendi</button>
+  </dialog>
   <dialog id="login-dialog" class="dialog">
     <form id="login-form">
       <div class="dialog-head"><h2>Área de gestão</h2><button type="button" class="close" data-close="login-dialog" aria-label="Fechar">×</button></div>

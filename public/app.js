@@ -265,9 +265,18 @@ $('store-form').addEventListener('submit',async e=>{
 });
 
 let installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install-nav').hidden=false;});
-$('install-nav').onclick=async()=>{if(!installPrompt)return;const p=installPrompt;installPrompt=null;$('install-nav').hidden=true;await p.prompt();};
-window.addEventListener('appinstalled',()=>{$('install-nav').hidden=true;});
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function updateInstallButton(){$('install-nav').hidden=standalone();}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;updateInstallButton();});
+$('install-nav').onclick=async()=>{
+  if(installPrompt){
+    const prompt=installPrompt;installPrompt=null;
+    try{await prompt.prompt();await prompt.userChoice;return;}catch{}
+  }
+  $('install-dialog').showModal();
+};
+window.addEventListener('appinstalled',()=>{installPrompt=null;updateInstallButton();});
+updateInstallButton();
 window.addEventListener('offline',()=>{$('offline-banner').hidden=false;});
 window.addEventListener('online',()=>{loadPublic();});
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
