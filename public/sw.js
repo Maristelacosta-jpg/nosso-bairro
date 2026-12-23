@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='nosso-bairro-v5';
-const ASSETS=['/','/style.css','/app.js','/bairro.svg','/icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
+const CACHE='nosso-bairro-v6';
+const ASSETS=['/','/style.css','/app.js','/app.js?v=6','/bairro.svg','/icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(CACHE);await cache.addAll(ASSETS);
   for(const path of ['/api/offers','/api/stores'])try{const r=await fetch(path);if(r.ok)await cache.put(path,r);}catch{}

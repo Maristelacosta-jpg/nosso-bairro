@@ -285,11 +285,19 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
 
 
 
-let setupToken=new URLSearchParams(location.hash.slice(1)).get('configurar');
-if(setupToken){
+let setupToken=null;
+function openSetupLink(){
+  const incoming=new URLSearchParams(location.hash.slice(1)).get('configurar');
+  if(!incoming)return;
+  setupToken=incoming;
   history.replaceState(null,'',location.pathname+location.search);
-  $('setup-dialog').showModal();
+  for(const id of ['login-dialog','offer-dialog','edit-dialog','store-dialog','install-dialog']){
+    if($(id)?.open)$(id).close();
+  }
+  if(!$('setup-dialog').open)$('setup-dialog').showModal();
 }
+window.addEventListener('hashchange',openSetupLink);
+openSetupLink();
 $('setup-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const form=e.currentTarget,button=form.querySelector('[type=submit]'),error=$('setup-error');
